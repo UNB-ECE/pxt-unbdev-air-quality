@@ -1,0 +1,36 @@
+# Air reading
+
+Read the raw value from the MQ135.
+
+```sig
+UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2).reading()
+```
+
+## Returns
+
+* A whole number from **0** to **1023**: the average of ten samples. **Worse
+  air reads higher.**
+
+## Usage notes
+
+The number depends on the module's load resistor and the divider, so compare
+readings with each other rather than with other boards. A reading of 1020 or
+more means the divider is missing (**last warning** is **at maximum**).
+
+## Example
+
+```blocks
+let airSensor = UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2)
+basic.forever(function () {
+    serial.writeValue("air", airSensor.reading())
+    basic.pause(500)
+})
+```
+
+## See also
+
+**pollution**, **sensor voltage (mV)**
+
+```package
+unbdev-mq135=github:UNB-ECE/pxt-unbdev-mq135
+```

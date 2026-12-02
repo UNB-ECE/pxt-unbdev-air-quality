@@ -1,0 +1,37 @@
+{
+    "name": "unbdev-mq135",
+    "version": "0.1.0",
+    "description": "MQ135 air quality sensor blocks for UNBdev.board",
+    "license": "MIT",
+    "dependencies": {
+        "core": "*",
+        "unbdev-board": "github:unb-ece/pxt-unbdev-board#v0.3.0"
+    },
+    "files": [
+        "mq135.ts",
+        "docs/mq135.md",
+        "docs/reference/mq135/create.md",
+        "docs/reference/mq135/pollution.md",
+        "docs/reference/mq135/reading.md",
+        "docs/reference/mq135/is-polluted.md",
+        "docs/reference/mq135/warmed-up.md",
+        "docs/reference/mq135/on-state.md",
+        "docs/reference/mq135/calibrate.md",
+        "docs/reference/mq135/set-threshold.md",
+        "docs/reference/mq135/voltage.md",
+        "docs/reference/mq135/last-warning.md",
+        "docs/reference/mq135/fresh-reading.md",
+        "docs/reference/mq135/set-divider-ratio.md",
+        "docs/reference/mq135/set-warm-up.md"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "public": true,
+    "supportedTargets": [
+        "microbit"
+    ],
+    "disablesVariants": [
+        "mbdal"
+    ]
+}
