@@ -39,5 +39,5 @@ airSensor.onAirState(UNBdevMQ135.AirState.Clean, function () {
 **is polluted**, **set pollution threshold**
 
 ```package
-unbdev-mq135=github:UNB-ECE/pxt-unbdev-mq135
+unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality
 ```

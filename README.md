@@ -1,4 +1,4 @@
-# pxt-unbdev-mq135
+# pxt-unbdev-air-quality
 
 Independently importable Microsoft MakeCode extension for the MQ135 air
 quality sensor module on UNBdev.board. The module is powered from a servo
@@ -18,7 +18,7 @@ official air quality index.
 
 ## Import
 
-Add `https://github.com/UNB-ECE/pxt-unbdev-mq135` in the MakeCode Extensions
+Add `https://github.com/UNB-ECE/pxt-unbdev-air-quality` in the MakeCode Extensions
 dialog. The package declares:
 
 ```json
@@ -52,7 +52,7 @@ basic.forever(function () {
 ```
 
 ```package
-unbdev-mq135=github:UNB-ECE/pxt-unbdev-mq135
+unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality
 ```
 
 ## Hardware

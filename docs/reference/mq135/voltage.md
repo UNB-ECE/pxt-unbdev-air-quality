@@ -31,5 +31,5 @@ basic.forever(function () {
 **set voltage divider ratio**, **air reading**
 
 ```package
-unbdev-mq135=github:UNB-ECE/pxt-unbdev-mq135
+unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality
 ```

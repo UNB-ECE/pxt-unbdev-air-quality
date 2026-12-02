@@ -38,5 +38,5 @@ basic.forever(function () {
 **calibrate in fresh air**, **is polluted**, **air reading**
 
 ```package
-unbdev-mq135=github:UNB-ECE/pxt-unbdev-mq135
+unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality
 ```

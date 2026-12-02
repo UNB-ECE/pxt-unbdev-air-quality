@@ -157,7 +157,7 @@ namespace UNBdevMQ135 {
         //% this.shadow=variables_get this.defl=airSensor
         //% group="Read"
         //% weight=95
-        //% help=github:unbdev-mq135/docs/reference/mq135/pollution
+        //% help=github:unbdev-air-quality/docs/reference/mq135/pollution
         pollution(): number {
             const reading = this.reading()
             if (this.fresh <= 0) return 0
@@ -170,7 +170,7 @@ namespace UNBdevMQ135 {
         //% this.shadow=variables_get this.defl=airSensor
         //% group="Read"
         //% weight=90
-        //% help=github:unbdev-mq135/docs/reference/mq135/reading
+        //% help=github:unbdev-air-quality/docs/reference/mq135/reading
         reading(): number {
             let total = 0
             for (let i = 0; i < SAMPLES; i++) {
@@ -192,7 +192,7 @@ namespace UNBdevMQ135 {
         //% this.shadow=variables_get this.defl=airSensor
         //% group="Read"
         //% weight=85
-        //% help=github:unbdev-mq135/docs/reference/mq135/is-polluted
+        //% help=github:unbdev-air-quality/docs/reference/mq135/is-polluted
         isPolluted(): boolean {
             this.reading()
             return this.polluted
@@ -204,7 +204,7 @@ namespace UNBdevMQ135 {
         //% this.shadow=variables_get this.defl=airSensor
         //% group="Read"
         //% weight=80
-        //% help=github:unbdev-mq135/docs/reference/mq135/warmed-up
+        //% help=github:unbdev-air-quality/docs/reference/mq135/warmed-up
         isWarmedUp(): boolean {
             return warmedUp(input.runningTime(), this.warmUpS)
         }
@@ -219,7 +219,7 @@ namespace UNBdevMQ135 {
         //% afterOnStart=true
         //% group="Events"
         //% weight=70
-        //% help=github:unbdev-mq135/docs/reference/mq135/on-state
+        //% help=github:unbdev-air-quality/docs/reference/mq135/on-state
         onAirState(state: AirState, handler: () => void): void {
             if (state == AirState.Polluted) {
                 this.onPollutedHandler = handler
@@ -238,7 +238,7 @@ namespace UNBdevMQ135 {
         //% this.shadow=variables_get this.defl=airSensor
         //% group="Calibrate"
         //% weight=50
-        //% help=github:unbdev-mq135/docs/reference/mq135/calibrate
+        //% help=github:unbdev-air-quality/docs/reference/mq135/calibrate
         calibrateFreshAir(): void {
             while (!this.isWarmedUp()) basic.pause(500)
             const value = this.reading()
@@ -257,7 +257,7 @@ namespace UNBdevMQ135 {
         //% threshold.min=0 threshold.max=100 threshold.defl=50
         //% group="Calibrate"
         //% weight=45
-        //% help=github:unbdev-mq135/docs/reference/mq135/set-threshold
+        //% help=github:unbdev-air-quality/docs/reference/mq135/set-threshold
         setThreshold(threshold: number): void {
             if (threshold < 0 || threshold > 100) return
             this.threshold = threshold
@@ -269,7 +269,7 @@ namespace UNBdevMQ135 {
         //% this.shadow=variables_get this.defl=airSensor
         //% advanced=true
         //% weight=30
-        //% help=github:unbdev-mq135/docs/reference/mq135/voltage
+        //% help=github:unbdev-air-quality/docs/reference/mq135/voltage
         voltage(): number {
             return toMillivolts(this.reading(), this.dividerRatio)
         }
@@ -280,7 +280,7 @@ namespace UNBdevMQ135 {
         //% this.shadow=variables_get this.defl=airSensor
         //% advanced=true
         //% weight=28
-        //% help=github:unbdev-mq135/docs/reference/mq135/last-warning
+        //% help=github:unbdev-air-quality/docs/reference/mq135/last-warning
         lastWarning(): Warning {
             return this.warning
         }
@@ -291,7 +291,7 @@ namespace UNBdevMQ135 {
         //% this.shadow=variables_get this.defl=airSensor
         //% advanced=true
         //% weight=26
-        //% help=github:unbdev-mq135/docs/reference/mq135/fresh-reading
+        //% help=github:unbdev-air-quality/docs/reference/mq135/fresh-reading
         freshReading(): number {
             return this.fresh
         }
@@ -303,7 +303,7 @@ namespace UNBdevMQ135 {
         //% value.min=10 value.max=1019 value.defl=200
         //% advanced=true
         //% weight=24
-        //% help=github:unbdev-mq135/docs/reference/mq135/fresh-reading
+        //% help=github:unbdev-air-quality/docs/reference/mq135/fresh-reading
         setFreshReading(value: number): void {
             if (value < MIN_FRESH_READING || value >= SATURATED_READING) return
             this.fresh = value
@@ -316,7 +316,7 @@ namespace UNBdevMQ135 {
         //% ratio.min=1 ratio.max=10 ratio.defl=1.5
         //% advanced=true
         //% weight=22
-        //% help=github:unbdev-mq135/docs/reference/mq135/set-divider-ratio
+        //% help=github:unbdev-air-quality/docs/reference/mq135/set-divider-ratio
         setDividerRatio(ratio: number): void {
             if (ratio < 1 || ratio > MAX_DIVIDER_RATIO) return
             this.dividerRatio = ratio
@@ -329,7 +329,7 @@ namespace UNBdevMQ135 {
         //% seconds.min=0 seconds.max=600 seconds.defl=120
         //% advanced=true
         //% weight=20
-        //% help=github:unbdev-mq135/docs/reference/mq135/set-warm-up
+        //% help=github:unbdev-air-quality/docs/reference/mq135/set-warm-up
         setWarmUp(seconds: number): void {
             if (seconds < 0 || seconds > MAX_WARM_UP_S) return
             this.warmUpS = seconds
@@ -366,7 +366,7 @@ namespace UNBdevMQ135 {
     //% blockSetVariable="airSensor"
     //% group="Read"
     //% weight=100
-    //% help=github:unbdev-mq135/docs/reference/mq135/create
+    //% help=github:unbdev-air-quality/docs/reference/mq135/create
     export function createAirSensor(terminal: Terminal): AirSensor {
         return new AirSensor(terminal)
     }

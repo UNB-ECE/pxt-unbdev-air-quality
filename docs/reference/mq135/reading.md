@@ -32,5 +32,5 @@ basic.forever(function () {
 **pollution**, **sensor voltage (mV)**
 
 ```package
-unbdev-mq135=github:UNB-ECE/pxt-unbdev-mq135
+unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality
 ```

@@ -1,5 +1,5 @@
 {
-    "name": "unbdev-mq135",
+    "name": "unbdev-air-quality",
     "version": "0.1.0",
     "description": "MQ135 air quality sensor blocks for UNBdev.board",
     "license": "MIT",
