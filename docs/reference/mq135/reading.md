@@ -1,4 +1,4 @@
-# Air reading
+# Raw reading
 
 Read the raw value from the MQ135.
 
@@ -15,7 +15,7 @@ UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2).reading()
 
 The number depends on the module's load resistor and the divider, so compare
 readings with each other rather than with other boards. A reading of 1020 or
-more means the divider is missing (**last warning** is **at maximum**).
+more means the divider is missing (**last problem** is **reading maxed out**).
 
 ## Example
 
@@ -29,7 +29,7 @@ basic.forever(function () {
 
 ## See also
 
-**pollution**, **sensor voltage (mV)**
+**pollution**, **voltage (mV)**
 
 ```package
 unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality

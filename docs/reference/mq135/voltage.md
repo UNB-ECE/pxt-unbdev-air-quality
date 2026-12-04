@@ -1,4 +1,4 @@
-# Sensor voltage
+# Voltage
 
 Read the module's output voltage in millivolts.
 
@@ -14,7 +14,7 @@ UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2).voltage()
 ## Usage notes
 
 Use it to compare with a multimeter. If you change the divider, set the new
-ratio with **set voltage divider ratio**.
+ratio with **set divider ratio**.
 
 ## Example
 
@@ -28,7 +28,7 @@ basic.forever(function () {
 
 ## See also
 
-**set voltage divider ratio**, **air reading**
+**set divider ratio**, **raw reading**
 
 ```package
 unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality

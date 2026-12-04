@@ -1,4 +1,4 @@
-# Set pollution threshold
+# Set pollution limit
 
 Set the pollution percentage above which the air counts as polluted.
 
@@ -30,7 +30,7 @@ airSensor.onAirState(UNBdevMQ135.AirState.Polluted, function () {
 
 ## See also
 
-**is polluted**, **on airSensor air becomes polluted/clean**
+**does airSensor sense pollution?**, **on airSensor sensing pollution / clean air**
 
 ```package
 unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality

@@ -1,4 +1,4 @@
-# Is warmed up
+# Is it warmed up?
 
 Check whether the MQ135's heater has had time to warm up.
 
@@ -32,7 +32,7 @@ basic.forever(function () {
 
 ## See also
 
-**calibrate in fresh air**, **set warm-up time**
+**zero in fresh air**, **set warm-up time**
 
 ```package
 unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality

@@ -20,7 +20,7 @@
  */
 //% color=#546E7A icon="" block="UNBdev.board MQ135 Air"
 //% weight=330
-//% groups='["Read", "Events", "Calibrate"]'
+//% groups='["Read", "Events", "Setup"]'
 namespace UNBdevMQ135 {
     /** UNBdev.board pins that can read an analog voltage. */
     export enum Terminal {
@@ -34,23 +34,23 @@ namespace UNBdevMQ135 {
 
     /** Whether the air is reported as polluted or clean. */
     export enum AirState {
-        //% block="polluted"
+        //% block="pollution"
         Polluted = 1,
-        //% block="clean"
+        //% block="clean air"
         Clean = 0
     }
 
     /** Something noticed by the last reading or calibration. */
     export enum Warning {
-        //% block="none"
+        //% block="no problem"
         None = 0,
-        //% block="warming up"
+        //% block="still warming up"
         WarmingUp = 1,
-        //% block="not calibrated"
+        //% block="not zeroed yet"
         NotCalibrated = 2,
-        //% block="at maximum"
+        //% block="reading maxed out"
         Saturated = 3,
-        //% block="calibration refused"
+        //% block="zero not saved"
         CalibrationRefused = 4
     }
 
@@ -166,7 +166,7 @@ namespace UNBdevMQ135 {
 
         /** Read the raw sensor value, 0 to 1023. Worse air reads higher. */
         //% blockId=unbdev_mq135_reading
-        //% block="$this air reading"
+        //% block="$this raw reading"
         //% this.shadow=variables_get this.defl=airSensor
         //% group="Read"
         //% weight=90
@@ -188,7 +188,7 @@ namespace UNBdevMQ135 {
 
         /** Check whether the pollution is above the threshold. */
         //% blockId=unbdev_mq135_is_polluted
-        //% block="$this is polluted"
+        //% block="does $this sense pollution?"
         //% this.shadow=variables_get this.defl=airSensor
         //% group="Read"
         //% weight=85
@@ -200,7 +200,7 @@ namespace UNBdevMQ135 {
 
         /** Check whether the heater has had time to warm up since the board started. */
         //% blockId=unbdev_mq135_warmed_up
-        //% block="$this is warmed up"
+        //% block="is $this warmed up?"
         //% this.shadow=variables_get this.defl=airSensor
         //% group="Read"
         //% weight=80
@@ -214,7 +214,7 @@ namespace UNBdevMQ135 {
         // start", so the handler would be registered on a sensor variable
         // that is still null.
         //% blockId=unbdev_mq135_on_state
-        //% block="on $this air becomes $state"
+        //% block="on $this sensing $state"
         //% this.shadow=variables_get this.defl=airSensor
         //% afterOnStart=true
         //% group="Events"
@@ -234,9 +234,9 @@ namespace UNBdevMQ135 {
          * the sensor has warmed up first.
          */
         //% blockId=unbdev_mq135_calibrate
-        //% block="calibrate $this in fresh air"
+        //% block="zero $this in fresh air"
         //% this.shadow=variables_get this.defl=airSensor
-        //% group="Calibrate"
+        //% group="Setup"
         //% weight=50
         //% help=github:unbdev-air-quality/docs/reference/mq135/calibrate
         calibrateFreshAir(): void {
@@ -252,10 +252,10 @@ namespace UNBdevMQ135 {
 
         /** Set the pollution percentage above which the air counts as polluted. */
         //% blockId=unbdev_mq135_set_threshold
-        //% block="$this set pollution threshold to $threshold \\%"
+        //% block="set $this pollution limit to $threshold \\%"
         //% this.shadow=variables_get this.defl=airSensor
         //% threshold.min=0 threshold.max=100 threshold.defl=50
-        //% group="Calibrate"
+        //% group="Setup"
         //% weight=45
         //% help=github:unbdev-air-quality/docs/reference/mq135/set-threshold
         setThreshold(threshold: number): void {
@@ -265,7 +265,7 @@ namespace UNBdevMQ135 {
 
         /** Read the module's output voltage in millivolts, scaled by the divider ratio. */
         //% blockId=unbdev_mq135_voltage
-        //% block="$this sensor voltage (mV)"
+        //% block="$this voltage (mV)"
         //% this.shadow=variables_get this.defl=airSensor
         //% advanced=true
         //% weight=30
@@ -276,7 +276,7 @@ namespace UNBdevMQ135 {
 
         /** The warning from the last reading or calibration. */
         //% blockId=unbdev_mq135_last_warning
-        //% block="$this last warning"
+        //% block="$this last problem"
         //% this.shadow=variables_get this.defl=airSensor
         //% advanced=true
         //% weight=28
@@ -298,7 +298,7 @@ namespace UNBdevMQ135 {
 
         /** Set the fresh-air reading directly, for a known calibration. */
         //% blockId=unbdev_mq135_set_fresh_reading
-        //% block="$this set fresh-air reading to $value"
+        //% block="set $this fresh-air reading to $value"
         //% this.shadow=variables_get this.defl=airSensor
         //% value.min=10 value.max=1019 value.defl=200
         //% advanced=true
@@ -311,7 +311,7 @@ namespace UNBdevMQ135 {
 
         /** Set the voltage divider ratio on the signal wire; 1 means none. */
         //% blockId=unbdev_mq135_set_divider
-        //% block="$this set voltage divider ratio to $ratio"
+        //% block="set $this divider ratio to $ratio"
         //% this.shadow=variables_get this.defl=airSensor
         //% ratio.min=1 ratio.max=10 ratio.defl=1.5
         //% advanced=true
@@ -324,7 +324,7 @@ namespace UNBdevMQ135 {
 
         /** Set how long the heater needs after power-on, in seconds. */
         //% blockId=unbdev_mq135_set_warm_up
-        //% block="$this set warm-up time to $seconds s"
+        //% block="set $this warm-up time to $seconds seconds"
         //% this.shadow=variables_get this.defl=airSensor
         //% seconds.min=0 seconds.max=600 seconds.defl=120
         //% advanced=true
@@ -361,7 +361,7 @@ namespace UNBdevMQ135 {
 
     /** Create an MQ135 air quality sensor on a UNBdev.board pin. */
     //% blockId=unbdev_mq135_create
-    //% block="UNBdev.board MQ135 air sensor on $terminal"
+    //% block="UNBdev.board MQ135 air quality sensor on $terminal"
     //% terminal.defl=UNBdevMQ135.Terminal.P2
     //% blockSetVariable="airSensor"
     //% group="Read"

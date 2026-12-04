@@ -30,7 +30,7 @@ basic.forever(function () {
 
 ## See also
 
-**calibrate in fresh air**, **pollution**
+**zero in fresh air**, **pollution**
 
 ```package
 unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality

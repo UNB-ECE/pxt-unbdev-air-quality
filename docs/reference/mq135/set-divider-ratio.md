@@ -1,4 +1,4 @@
-# Set voltage divider ratio
+# Set divider ratio
 
 Tell the extension which voltage divider is on the signal wire.
 
@@ -14,7 +14,7 @@ UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2).setDividerRatio(1.5)
 ## Usage notes
 
 The ratio is (top resistor + bottom resistor) ÷ bottom resistor. It only
-changes **sensor voltage (mV)**; **pollution** compares readings with each
+changes **voltage (mV)**; **pollution** compares readings with each
 other and does not need it.
 
 ## Example
@@ -30,7 +30,7 @@ basic.forever(function () {
 
 ## See also
 
-**sensor voltage (mV)**
+**voltage (mV)**
 
 ```package
 unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality

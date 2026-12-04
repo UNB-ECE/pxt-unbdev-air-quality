@@ -1,4 +1,4 @@
-# Is polluted
+# Does it sense pollution?
 
 Check whether the pollution is above the threshold.
 
@@ -35,7 +35,7 @@ basic.forever(function () {
 
 ## See also
 
-**set pollution threshold**, **on airSensor air becomes polluted/clean**
+**set airSensor pollution limit to … %**, **on airSensor sensing pollution / clean air**
 
 ```package
 unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality

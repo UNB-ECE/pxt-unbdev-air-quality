@@ -10,7 +10,7 @@ UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2).pollution()
 
 * A whole number from **0** to **100**: 0 % at the fresh-air reading, 50 % at
   1.5 times it, 100 % at twice it or more.
-* **0** before **calibrate in fresh air** (see **last warning**).
+* **0** before **zero in fresh air** (see **last problem**).
 
 ## Usage notes
 
@@ -35,7 +35,7 @@ basic.forever(function () {
 
 ## See also
 
-**calibrate in fresh air**, **is polluted**, **air reading**
+**zero in fresh air**, **does airSensor sense pollution?**, **raw reading**
 
 ```package
 unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality

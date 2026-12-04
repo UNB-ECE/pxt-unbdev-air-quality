@@ -1,4 +1,4 @@
-# Calibrate in fresh air
+# Zero in fresh air
 
 Use the current reading as fresh air (0 % pollution).
 
@@ -13,8 +13,7 @@ UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2).calibrateFreshAir()
   the program is waiting.
 * Calibrate in normal room air, away from people breathing on the sensor.
 * A reading below 10 (no power) or of 1020 or more (no divider) is refused:
-  the previous calibration is kept and **last warning** is **calibration
-  refused**.
+  the previous calibration is kept and **last problem** is **zero not saved**.
 
 ## Example
 
@@ -27,7 +26,7 @@ basic.showIcon(IconNames.Yes)
 
 ## See also
 
-**pollution**, **is warmed up**, **set fresh-air reading**
+**pollution**, **is airSensor warmed up?**, **set fresh-air reading**
 
 ```package
 unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality

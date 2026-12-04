@@ -13,7 +13,7 @@ UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2).setWarmUp(120)
 
 ## Usage notes
 
-**is warmed up** and **calibrate in fresh air** use this time. Set **0** to
+**is airSensor warmed up?** and **zero in fresh air** use this time. Set **0** to
 skip the wait while testing the wiring; readings will drift at first.
 
 ## Example
@@ -32,7 +32,7 @@ basic.forever(function () {
 
 ## See also
 
-**is warmed up**, **calibrate in fresh air**
+**is airSensor warmed up?**, **zero in fresh air**
 
 ```package
 unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality

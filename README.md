@@ -29,14 +29,13 @@ dialog. The package declares:
 
 After import, the **UNBdev.board MQ135 Air** category provides:
 
-* **UNBdev.board MQ135 air sensor on P2/P1/P0** — create an instance and a
+* **UNBdev.board MQ135 air quality sensor on P2/P1/P0** — create an instance and a
   variable called **airSensor**.
-* **pollution (%)**, **air reading**, **is polluted**, **is warmed up**.
-* **on air becomes polluted/clean** — run code when the air changes state.
-* **calibrate in fresh air** (waits for the 120-second warm-up) and **set
-  pollution threshold to … %**.
-* Advanced: **sensor voltage (mV)**, **last warning**, **fresh-air reading**,
-  **set fresh-air reading**, **set voltage divider ratio**, **set warm-up
+* **pollution (%)**, **raw reading**, **does airSensor sense pollution?**, **is airSensor warmed up?**.
+* **on airSensor sensing pollution / clean air** — run code when the air changes state.
+* **zero in fresh air** (waits for the 120-second warm-up) and **set airSensor pollution limit to … %**.
+* Advanced: **voltage (mV)**, **last problem**, **fresh-air reading**,
+  **set fresh-air reading**, **set divider ratio**, **set warm-up
   time**.
 
 A typical program:

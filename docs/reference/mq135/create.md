@@ -1,4 +1,4 @@
-# Create an MQ135 air sensor
+# Create an air quality sensor
 
 Create an MQ135 air quality sensor on a UNBdev.board pin.
 
@@ -44,7 +44,7 @@ basic.forever(function () {
 
 ## See also
 
-**pollution**, **calibrate in fresh air**, **is warmed up**
+**pollution**, **zero in fresh air**, **is airSensor warmed up?**
 
 ```package
 unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality
