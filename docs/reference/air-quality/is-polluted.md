@@ -3,7 +3,7 @@
 Check whether the pollution is above the threshold.
 
 ```sig
-UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2).isPolluted()
+UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2).isPolluted()
 ```
 
 ## Returns
@@ -20,11 +20,11 @@ UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2).isPolluted()
 ## Example
 
 ```blocks
-let airSensor = UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2)
+let airQualitySensor = UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2)
 basic.showIcon(IconNames.SmallDiamond)
-airSensor.calibrateFreshAir()
+airQualitySensor.zeroInFreshAir()
 basic.forever(function () {
-    if (airSensor.isPolluted()) {
+    if (airQualitySensor.isPolluted()) {
         basic.showIcon(IconNames.Skull)
     } else {
         basic.showIcon(IconNames.Happy)
@@ -35,7 +35,7 @@ basic.forever(function () {
 
 ## See also
 
-**set airSensor pollution limit to … %**, **on airSensor sensing pollution / clean air**
+**count airQualitySensor as polluted above … %**, **on airQualitySensor sensing pollution / clean air**
 
 ```package
 unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality

@@ -3,7 +3,7 @@
 Read the module's output voltage in millivolts.
 
 ```sig
-UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2).voltage()
+UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2).voltage()
 ```
 
 ## Returns
@@ -19,9 +19,9 @@ ratio with **set divider ratio**.
 ## Example
 
 ```blocks
-let airSensor = UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2)
+let airQualitySensor = UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2)
 basic.forever(function () {
-    serial.writeValue("mV", airSensor.voltage())
+    serial.writeValue("mV", airQualitySensor.voltage())
     basic.pause(500)
 })
 ```

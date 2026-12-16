@@ -27,25 +27,27 @@ dialog. The package declares:
 
 ## Blocks
 
-After import, the **UNBdev.board MQ135 Air** category provides:
+After import, the **UNBdev.board Air Quality** category provides:
 
 * **UNBdev.board MQ135 air quality sensor on P2/P1/P0** — create an instance and a
-  variable called **airSensor**.
-* **pollution (%)**, **raw reading**, **does airSensor sense pollution?**, **is airSensor warmed up?**.
-* **on airSensor sensing pollution / clean air** — run code when the air changes state.
-* **zero in fresh air** (waits for the 120-second warm-up) and **set airSensor pollution limit to … %**.
-* Advanced: **voltage (mV)**, **last problem**, **fresh-air reading**,
+  variable called **airQualitySensor**.
+* **pollution (%)**, **raw reading**, **does airQualitySensor sense pollution?**, **is airQualitySensor warmed up?**.
+* **on airQualitySensor sensing pollution / clean air** — run code when the air changes state.
+* **zero in fresh air** (waits for the 120-second warm-up) and **count airQualitySensor as polluted above … %**.
+* **last problem** — why the newest reading may be wrong.
+* **problem** — a problem value (such as **no problem**) to compare with **last problem**.
+* Advanced: **voltage (mV)**, **fresh-air reading**,
   **set fresh-air reading**, **set divider ratio**, **set warm-up
   time**.
 
 A typical program:
 
 ```blocks
-let airSensor = UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2)
+let airQualitySensor = UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2)
 basic.showIcon(IconNames.SmallDiamond)
-airSensor.calibrateFreshAir()
+airQualitySensor.zeroInFreshAir()
 basic.forever(function () {
-    led.plotBarGraph(airSensor.pollution(), 100)
+    led.plotBarGraph(airQualitySensor.pollution(), 100)
     basic.pause(500)
 })
 ```
@@ -64,7 +66,7 @@ unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality
 * **DO** not connected: it is a 5 V output
 
 See [the MQ135 guide](docs/mq135.md) for wiring, warm-up, calibration,
-warnings, an example, troubleshooting, and the physical verification list.
+problems, an example, troubleshooting, and the physical verification list.
 
 ## Development
 
@@ -79,7 +81,7 @@ npm run asserts          # run the test.ts assertions in Node
 ## Verification status
 
 The extension and its routing, pollution, polluted/clean, warm-up, millivolt
-and warning tests compile with `pxt test`. That only type-checks `test.ts`, so
+and problem tests compile with `pxt test`. That only type-checks `test.ts`, so
 `npm run asserts` (also run in CI) executes its assertions in Node. Physical
 behavior remains pending:
 

@@ -3,7 +3,7 @@
 Find out what the last reading or calibration noticed.
 
 ```sig
-UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2).lastWarning()
+UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2).lastProblem()
 ```
 
 ## Returns
@@ -21,10 +21,10 @@ At maximum is reported first, then warming up, then not calibrated.
 ## Example
 
 ```blocks
-let airSensor = UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2)
+let airQualitySensor = UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2)
 basic.forever(function () {
-    airSensor.reading()
-    if (airSensor.lastWarning() == UNBdevMQ135.Warning.Saturated) {
+    serial.writeValue("raw", airQualitySensor.reading())
+    if (airQualitySensor.lastProblem() == UNBdevAirQuality.Problem.MaxedOut) {
         basic.showString("DIVIDER")
     }
     basic.pause(1000)
@@ -33,7 +33,7 @@ basic.forever(function () {
 
 ## See also
 
-**raw reading**, **zero in fresh air**
+**problem**, **raw reading**, **zero in fresh air**
 
 ```package
 unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality

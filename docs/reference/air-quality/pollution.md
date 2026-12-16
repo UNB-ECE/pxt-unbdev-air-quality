@@ -3,7 +3,7 @@
 Read how much worse the air is than the fresh-air calibration.
 
 ```sig
-UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2).pollution()
+UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2).pollution()
 ```
 
 ## Returns
@@ -15,7 +15,7 @@ UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2).pollution()
 ## Usage notes
 
 ```
-pollution % = (reading - fresh reading) × 100 / fresh reading
+pollution % = (reading - fresh-air reading) × 100 / fresh-air reading
 ```
 
 clamped to 0 to 100. This is a relative measure, **not** ppm or an official
@@ -24,18 +24,18 @@ air quality index.
 ## Example
 
 ```blocks
-let airSensor = UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2)
+let airQualitySensor = UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2)
 basic.showIcon(IconNames.SmallDiamond)
-airSensor.calibrateFreshAir()
+airQualitySensor.zeroInFreshAir()
 basic.forever(function () {
-    led.plotBarGraph(airSensor.pollution(), 100)
+    led.plotBarGraph(airQualitySensor.pollution(), 100)
     basic.pause(500)
 })
 ```
 
 ## See also
 
-**zero in fresh air**, **does airSensor sense pollution?**, **raw reading**
+**zero in fresh air**, **does airQualitySensor sense pollution?**, **raw reading**
 
 ```package
 unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality

@@ -3,7 +3,7 @@
 Read or set the raw reading used as fresh air.
 
 ```sig
-UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2).freshReading()
+UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2).freshAirReading()
 ```
 
 ## Returns
@@ -20,10 +20,10 @@ of 1020 and above are ignored.
 ## Example
 
 ```blocks
-let airSensor = UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2)
-airSensor.setFreshReading(180)
+let airQualitySensor = UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2)
+airQualitySensor.setFreshAirReading(180)
 basic.forever(function () {
-    basic.showNumber(airSensor.pollution())
+    basic.showNumber(airQualitySensor.pollution())
     basic.pause(1000)
 })
 ```

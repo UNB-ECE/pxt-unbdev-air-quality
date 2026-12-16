@@ -3,7 +3,7 @@
 Use the current reading as fresh air (0 % pollution).
 
 ```sig
-UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2).calibrateFreshAir()
+UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2).zeroInFreshAir()
 ```
 
 ## Usage notes
@@ -18,15 +18,15 @@ UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2).calibrateFreshAir()
 ## Example
 
 ```blocks
-let airSensor = UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2)
+let airQualitySensor = UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2)
 basic.showIcon(IconNames.SmallDiamond)
-airSensor.calibrateFreshAir()
+airQualitySensor.zeroInFreshAir()
 basic.showIcon(IconNames.Yes)
 ```
 
 ## See also
 
-**pollution**, **is airSensor warmed up?**, **set fresh-air reading**
+**pollution**, **is airQualitySensor warmed up?**, **set fresh-air reading**
 
 ```package
 unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality

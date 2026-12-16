@@ -3,7 +3,7 @@
 Read the raw value from the MQ135.
 
 ```sig
-UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2).reading()
+UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2).reading()
 ```
 
 ## Returns
@@ -20,9 +20,9 @@ more means the divider is missing (**last problem** is **reading maxed out**).
 ## Example
 
 ```blocks
-let airSensor = UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2)
+let airQualitySensor = UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2)
 basic.forever(function () {
-    serial.writeValue("air", airSensor.reading())
+    serial.writeValue("air", airQualitySensor.reading())
     basic.pause(500)
 })
 ```

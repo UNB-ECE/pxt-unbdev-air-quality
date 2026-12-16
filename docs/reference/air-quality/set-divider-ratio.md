@@ -3,7 +3,7 @@
 Tell the extension which voltage divider is on the signal wire.
 
 ```sig
-UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2).setDividerRatio(1.5)
+UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2).setDividerRatio(1.5)
 ```
 
 ## Parameters
@@ -20,10 +20,10 @@ other and does not need it.
 ## Example
 
 ```blocks
-let airSensor = UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2)
-airSensor.setDividerRatio(1.5)
+let airQualitySensor = UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2)
+airQualitySensor.setDividerRatio(1.5)
 basic.forever(function () {
-    serial.writeValue("mV", airSensor.voltage())
+    serial.writeValue("mV", airQualitySensor.voltage())
     basic.pause(500)
 })
 ```

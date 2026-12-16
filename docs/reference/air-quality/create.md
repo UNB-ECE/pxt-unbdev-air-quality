@@ -3,10 +3,10 @@
 Create an MQ135 air quality sensor on a UNBdev.board pin.
 
 ```sig
-UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2)
+UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2)
 ```
 
-The block makes a variable called **airSensor** that holds the sensor. All
+The block makes a variable called **airQualitySensor** that holds the sensor. All
 the other MQ135 blocks use that variable. Put it in **on start**.
 
 ## Parameters
@@ -33,18 +33,18 @@ the other MQ135 blocks use that variable. Put it in **on start**.
 ## Example
 
 ```blocks
-let airSensor = UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2)
+let airQualitySensor = UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2)
 basic.showIcon(IconNames.SmallDiamond)
-airSensor.calibrateFreshAir()
+airQualitySensor.zeroInFreshAir()
 basic.forever(function () {
-    basic.showNumber(airSensor.pollution())
+    basic.showNumber(airQualitySensor.pollution())
     basic.pause(1000)
 })
 ```
 
 ## See also
 
-**pollution**, **zero in fresh air**, **is airSensor warmed up?**
+**pollution**, **zero in fresh air**, **is airQualitySensor warmed up?**
 
 ```package
 unbdev-air-quality=github:UNB-ECE/pxt-unbdev-air-quality

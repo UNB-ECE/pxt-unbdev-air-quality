@@ -3,7 +3,7 @@
 Check whether the MQ135's heater has had time to warm up.
 
 ```sig
-UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2).isWarmedUp()
+UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2).isWarmedUp()
 ```
 
 ## Returns
@@ -19,9 +19,9 @@ its first day or two of use; calibrate it again after that.
 ## Example
 
 ```blocks
-let airSensor = UNBdevMQ135.createAirSensor(UNBdevMQ135.Terminal.P2)
+let airQualitySensor = UNBdevAirQuality.createAirQualitySensor(UNBdevAirQuality.Terminal.P2)
 basic.forever(function () {
-    if (airSensor.isWarmedUp()) {
+    if (airQualitySensor.isWarmedUp()) {
         basic.showIcon(IconNames.Yes)
     } else {
         basic.showIcon(IconNames.SmallDiamond)
